@@ -79,7 +79,7 @@ function updateSlide() {
 
 Promise.all(preloadImages).then(() => {
   updateSlide();
-  setInterval(updateSlide, 10000);
+  setInterval(updateSlide, 50000);
 });
 
 // Counter Animation Code
@@ -273,3 +273,174 @@ document.addEventListener('DOMContentLoaded', function() {
             // Initial update
             updateGradientColors();
         });
+
+          document.addEventListener('DOMContentLoaded', function() {
+            const candle1LeftEye = document.querySelector('.ANM-candle1__eye--left');
+            const candle1RightEye = document.querySelector('.ANM-candle1__eye--right');
+            const candle2LeftEye = document.querySelector('.ANM-candle2__eye--left');
+            const candle2RightEye = document.querySelector('.ANM-candle2__eye--right');
+            
+            document.addEventListener('mousemove', function(e) {
+                const mouseX = e.clientX;
+                const mouseY = e.clientY;
+                
+                // Get positions of the candles
+                const candle1Rect = document.querySelector('.ANM-candle1').getBoundingClientRect();
+                const candle2Rect = document.querySelector('.ANM-candle2').getBoundingClientRect();
+                
+                // Calculate eye positions for candle 1
+                const candle1CenterX = candle1Rect.left + candle1Rect.width / 2;
+                const candle1CenterY = candle1Rect.top + candle1Rect.height / 2;
+                
+                // Calculate eye positions for candle 2
+                const candle2CenterX = candle2Rect.left + candle2Rect.width / 2;
+                const candle2CenterY = candle2Rect.top + candle2Rect.height / 2;
+                
+                // Calculate angle for candle 1 eyes
+                const angle1 = Math.atan2(mouseY - candle1CenterY, mouseX - candle1CenterX);
+                const distance1 = Math.min(2, Math.sqrt(
+                    Math.pow(mouseX - candle1CenterX, 2) + 
+                    Math.pow(mouseY - candle1CenterY, 2)
+                ) / 100);
+                
+                // Calculate angle for candle 2 eyes
+                const angle2 = Math.atan2(mouseY - candle2CenterY, mouseX - candle2CenterX);
+                const distance2 = Math.min(2, Math.sqrt(
+                    Math.pow(mouseX - candle2CenterX, 2) + 
+                    Math.pow(mouseY - candle2CenterY, 2)
+                ) / 100);
+                
+                // Move candle 1 eyes
+                candle1LeftEye.style.transform = `translate(${Math.cos(angle1) * distance1}px, ${Math.sin(angle1) * distance1}px)`;
+                candle1RightEye.style.transform = `translate(${Math.cos(angle1) * distance1}px, ${Math.sin(angle1) * distance1}px)`;
+                
+                // Move candle 2 eyes
+                candle2LeftEye.style.transform = `translate(${Math.cos(angle2) * distance2}px, ${Math.sin(angle2) * distance2}px)`;
+                candle2RightEye.style.transform = `translate(${Math.cos(angle2) * distance2}px, ${Math.sin(angle2) * distance2}px)`;
+            });
+        });
+        // Event data (in a real app, this would come from a database)
+        const eventsCTM = {
+            1: {
+                title: "First School Built",
+                description: "We established our very first elementary school in a remote rural area where children previously had to walk hours to reach the nearest school. This marked the beginning of our commitment to education accessibility.",
+                impact: "250 children enrolled in first year, with attendance rates increasing by 75%",
+                year: "2010",
+                category: "Education"
+            },
+            2: {
+                title: "Digital Learning Initiative",
+                description: "Recognizing the digital divide in education, we launched this initiative to provide tablets, digital content, and internet access to schools in underserved communities.",
+                impact: "3,000+ students gained access to digital learning resources across 15 schools",
+                year: "2012-2014",
+                category: "Education"
+            },
+            16: {
+                title: "Microfinance Program",
+                description: "Our microfinance initiative provided small business loans and financial training to aspiring entrepreneurs who lacked access to traditional banking services.",
+                impact: "$2M in small business loans disbursed, creating 1,500+ sustainable livelihoods",
+                year: "2010-2013",
+                category: "Poverty Relief"
+            },
+            27: {
+                title: "Pandemic Response",
+                description: "During the global COVID-19 pandemic, we mobilized our resources to provide emergency relief including food supplies, medical equipment, and sanitation materials to vulnerable communities.",
+                impact: "Distributed essential supplies to 50,000 families across 5 regions",
+                year: "2020-2022",
+                category: "Emergency Response"
+            },
+            28: {
+                title: "Future: Disaster Preparedness",
+                description: "Building on our emergency response experience, we're establishing regional centers equipped with supplies, trained personnel, and communication systems to respond faster to future disasters.",
+                impact: "Aiming to reduce emergency response time by 60% and reach 100,000 people annually",
+                year: "2025 (Target)",
+                category: "Emergency Response"
+            }
+        };
+        
+        // Event modal functionality
+        const eventModalCTM = document.getElementById('event-modal-CTM');
+        const closeModalCTM = document.getElementById('close-modal-CTM');
+        const modalTitleCTM = document.getElementById('modal-title-CTM');
+        const modalDescriptionCTM = document.getElementById('modal-description-CTM');
+        const modalImpactCTM = document.getElementById('modal-impact-CTM');
+        const modalYearCTM = document.getElementById('modal-year-CTM');
+        const donateBtnCTM = document.getElementById('donate-btn-CTM');
+        
+        // Add click event to all event details
+        document.querySelectorAll('.details-CTM').forEach(detail => {
+            detail.addEventListener('click', function() {
+                const eventId = this.getAttribute('data-event-id');
+                if (eventsCTM[eventId]) {
+                    const event = eventsCTM[eventId];
+                    modalTitleCTM.textContent = event.title;
+                    modalDescriptionCTM.innerHTML = `<p class="p-CTM">${event.description}</p>`;
+                    modalImpactCTM.innerHTML = `<p class="p-CTM"><strong>Impact:</strong> ${event.impact}</p>`;
+                    modalYearCTM.innerHTML = `<p class="p-CTM"><strong>Year:</strong> ${event.year}</p>`;
+                    modalYearCTM.innerHTML += `<p class="p-CTM"><strong>Category:</strong> ${event.category}</p>`;
+                    
+                    donateBtnCTM.onclick = function() {
+                        alert(`Thank you for your interest in supporting our ${event.category} initiatives! In a real application, this would redirect to a donation page.`);
+                    };
+                    
+                    eventModalCTM.style.display = 'flex';
+                }
+            });
+        });
+        
+        // Close modal when X is clicked
+        closeModalCTM.addEventListener('click', function() {
+            eventModalCTM.style.display = 'none';
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === eventModalCTM) {
+                eventModalCTM.style.display = 'none';
+            }
+        });
+        
+        // Calendar navigation buttons - synchronized scrolling
+        const btnRCTM = document.querySelector('.btn-right-CTM');
+        const btnLCTM = document.querySelector('.btn-left-CTM');
+        const tracksCTM = document.querySelector('.tracks-CTM');
+        const headersCTM = document.querySelector('.scroller-CTM');
+        
+        // Calculate scroll amount based on visible width
+        function getScrollAmountCTM() {
+            return tracksCTM.clientWidth * 0.7; // Scroll 70% of visible area
+        }
+        
+        btnRCTM.addEventListener('click', _ => {
+            const scrollAmount = getScrollAmountCTM();
+            tracksCTM.scrollBy({
+                left: scrollAmount,
+                behavior: 'smooth'
+            });
+            headersCTM.scrollBy({
+                left: scrollAmount,
+                behavior: 'smooth'
+            });
+        });
+        
+        btnLCTM.addEventListener('click', _ => {
+            const scrollAmount = getScrollAmountCTM();
+            tracksCTM.scrollBy({
+                left: -scrollAmount,
+                behavior: 'smooth'
+            });
+            headersCTM.scrollBy({
+                left: -scrollAmount,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Sticky header reveal on scroll
+        let observerCTM = new IntersectionObserver(entries => {
+            if (!entries[0].isIntersecting) {
+                document.body.classList.add("reveal-CTM");
+            } else {
+                document.body.classList.remove("reveal-CTM");
+            }
+        });
+        observerCTM.observe(document.querySelector("#top-of-site-pixel-anchor-CTM"));
