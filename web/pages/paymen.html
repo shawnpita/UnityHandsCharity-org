@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>Make a Donation</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      /* Background image with blur effect */
+      background-image: url('../../images/download (5).jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+    
+    }
+    
+    /* Blur overlay */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      backdrop-filter: blur(10px);
+      background-color: rgba(0, 0, 0, 0.2);
+      z-index: -1;
+    }
+
+
+    .icon-PYT {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .icon-PYT svg {
+            width: 2.188rem;
+            margin-left: -0.188em;
+        }
+
+        h1 {
+            font-size: 2.35rem;
+            text-transform: capitalize;
+            padding-bottom: 2rem;
+            text-align: center;
+        }
+
+        @media screen and (min-width: 42.5rem) {
+            h1 {
+                font-size: 3rem;
+                background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1418 125" fill="%23FFBB7B"><path d="M1412.29 72.17c-11.04-5.78-20.07-14.33-85.46-25.24-22.37-3.63-44.69-7.56-67.07-11.04-167.11-22.06-181.65-21.24-304.94-30.56C888.78 1.39 822.57 1.1 756.44 0c-46.63-.11-93.27 1.56-139.89 2.5C365.5 13.55 452.86 7.68 277.94 23.15 202.57 33.32 127.38 45.01 52.07 55.69c-11.23 2.41-22.63 4.17-33.71 7.22C6.1 66.33 5.64 66.19 3.89 67.79c-7.99 5.78-2.98 20.14 8.72 17.5 33.99-9.47 32.28-8.57 178.06-29.66 4.26 4.48 7.29 3.38 18.42 3.11 13.19-.32 26.38-.53 39.56-1.12 53.51-3.81 106.88-9.62 160.36-13.95 18.41-1.3 36.8-3.12 55.21-4.7 23.21-1.16 46.43-2.29 69.65-3.4 120.28-2.16 85.46-3.13 234.65-1.52 23.42.99 1.57-.18 125.72 6.9 96.61 8.88 200.92 27.94 295.42 46.12 40.87 7.91 116.67 23.2 156.31 36.78 3.81 1.05 8.28-.27 10.51-3.58 3.17-3.72 2.66-9.7-.78-13.13-3.25-3.12-8.14-3.44-12.18-5.08-17.89-5.85-44.19-12.09-63.67-16.56l26.16 3.28c23.02 3.13 46.28 3.92 69.34 6.75 10.8.96 25.43 1.81 34.34-4.39 2.26-1.54 4.86-2.75 6.21-5.27 2.76-4.59 1.13-11.06-3.59-13.68ZM925.4 23.77c37.64 1.4 153.99 10.85 196.64 14.94 45.95 5.51 91.89 11.03 137.76 17.19 24.25 4.77 74.13 11.21 101.72 18.14-11.87-1.15-23.77-1.97-35.65-3.06-133.46-15.9-266.8-33.02-400.47-47.21Z"></path></svg>');
+                background-size: 17.5rem;
+                background-repeat: no-repeat;
+                background-position: 98% 3.375rem;
+                padding-bottom: 3rem;
+            }
+        }
+
+        .section-PYT {
+            display: grid;
+            place-content: center;
+            place-items: center;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: 4rem clamp(1rem, 5%, 3rem);
+        }
+
+        .section-PYT > span {
+            display: inline-block;
+            margin-bottom: 0.938em;
+            text-transform: uppercase;
+            letter-spacing: 0.12rem;
+            font-size: 0.8rem;
+            background: #ffbb7b;
+            color: #5c0404;
+            font-weight: bold;
+            padding: 10px 30px;
+            border-radius: 50px;
+        }
+
+        .cards-PYT {
+            margin-top: 3em;
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card-PYT {
+            width: 17.5rem;
+            cursor: pointer;
+        }
+
+        .card-PYT ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: end;
+            gap: 0.5rem;
+        }
+
+        .card-outer-PYT {
+            background: #ebecee;
+            position: relative;
+            height: 23.438rem;
+            border-radius: 0.625rem;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.25rem;
+            transition: 0.3s ease-in-out;
+        }
+
+        .card-outer-PYT a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            text-transform: capitalize;
+            font-weight: bold;
+        }
+
+        .card-outer-PYT a svg {
+            margin-left: 0.375em;
+            width: 1.125rem;
+        }
+
+        .card-inner-PYT {
+            background: #fff;
+            position: absolute;
+            bottom: 3.75rem;
+            right: 1.25rem;
+            width: 100%;
+            height: 90%;
+            border-radius: 0.625rem;
+            padding: 1.875rem 2.188rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-inner-PYT .title-PYT {
+            text-transform: capitalize;
+            font-weight: bold;
+            font-size: 1rem;
+            display: inline-block;
+            margin-top: 0.313em;
+            margin-bottom: 0.938em;
+        }
+
+        .price-PYT {
+            position: relative;
+            display: inline-flex;
+            align-items: flex-start;
+        }
+
+        .price-number-PYT {
+            font-size: 3rem;
+            font-weight: 600;
+        }
+
+        .price-number-PYT:after {
+            position: absolute;
+            content: "";
+            left: 0;
+            bottom: -1.563rem;
+            display: block;
+            color: red;
+            background: #f5f5f5;
+            height: 0.125rem;
+            width: 100%;
+        }
+
+        .price-dolar-PYT {
+            font-size: 1.1rem;
+            margin-top: 0.625em;
+            font-weight: 500;
+        }
+
+        .card-PYT.active-PYT .card-outer-PYT a {
+            color: #fff;
+        }
+
+        .card-PYT:nth-child(1).active-PYT .card-inner-PYT svg {
+            color: #6824d6;
+        }
+
+        .card-PYT:nth-child(1).active-PYT .card-outer-PYT {
+            background: #6824d6;
+            box-shadow: 5px 18px 13px rgba(104, 36, 214, 0.43);
+        }
+
+        .card-PYT:nth-child(2).active-PYT .card-inner-PYT svg {
+            color: #fe3258;
+        }
+
+        .card-PYT:nth-child(2).active-PYT .card-outer-PYT {
+            background: #fe3258;
+            box-shadow: 5px 18px 13px rgba(254, 50, 88, 0.43);
+        }
+
+        .card-PYT:nth-child(3).active-PYT .card-inner-PYT svg {
+            color: #4ccda7;
+        }
+
+        .card-PYT:nth-child(3).active-PYT .card-outer-PYT {
+            background: #4ccda7;
+            box-shadow: 5px 18px 13px rgba(76, 205, 167, 0.43);
+        }
+
+        .card-purple-PYT .card-inner-PYT svg,
+        .card-purple-PYT .card-inner-PYT .title-PYT,
+        .card-purple-PYT .card-outer-PYT a {
+            color: #6824d6;
+        }
+
+        .card-red-PYT .card-outer-PYT {
+            height: 25.313rem;
+        }
+
+        .card-red-PYT .card-inner-PYT svg,
+        .card-red-PYT .card-inner-PYT .title-PYT,
+        .card-red-PYT .card-outer-PYT a {
+            color: #fe3258;
+        }
+
+        .card-green-PYT .card-inner-PYT svg,
+        .card-green-PYT .card-inner-PYT .title-PYT,
+        .card-green-PYT .card-outer-PYT a {
+            color: #4ccda7;
+        }
+        
+        .charity-logo-PYT {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .charity-logo-PYT h2 {
+            font-size: 2rem;
+            color: #5c0404;
+            text-align: center;
+        }
+        
+        .charity-logo-PYT span {
+            color: #ffbb7b;
+        }
+        
+        .impact-text-PYT {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+    
+    .container {
+      max-width: 1120px;
+      justify-self: center;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            
+            border: 3px solid rgba(255, 255, 255, 0.349);
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            
+            color: white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-radius: 60px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      max-height: 100%;
+      
+      
+    }
+    
+    @media (min-width: 768px) {
+      .container {
+        flex-direction: row;
+        height: 600px;
+      }
+    }
+    
+    .left-panel {
+      position: relative;
+      width: 100%;
+      padding: 40px 32px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      border-radius:  50px;
+      background: linear-gradient(135deg, #94692f 0%, #2d2a21 100%);
+    }
+    
+    @media (min-width: 768px) {
+      .left-panel {
+        width: 50%;
+      }
+    }
+    
+    .left-panel img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      opacity: 0.3;
+      pointer-events: none;
+       border-radius: 50px ;
+    }
+    
+    .back-button {
+      position: relative;
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      align-self: flex-start;
+    }
+    
+    .back-button:hover {
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+    
+    .heading {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      margin: 20px 0;
+    }
+    
+    .heading h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    
+    .heading p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    
+    /* Credit Card Styles */
+.card,
+.card__chip {
+  overflow: hidden;
+  position: relative;
+}
+
+.card,
+.card__chip-texture,
+.card__texture {
+  animation-duration: 3s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.card {
+  animation-name: rotate;
+  background-color: #1c3a69;
+  background-image:
+    radial-gradient(circle at 100% 0%,hsla(0,0%,100%,0.08) 29.5%,hsla(0,0%,100%,0) 30%),
+    radial-gradient(circle at 100% 0%,hsla(0,0%,100%,0.08) 39.5%,hsla(0,0%,100%,0) 40%),
+    radial-gradient(circle at 100% 0%,hsla(0,0%,100%,0.08) 49.5%,hsla(0,0%,100%,0) 50%);
+  border-radius: 0.6em;
+  box-shadow:
+    0 0 0 hsl(0,0%,80%),
+    0 0 0 hsl(0,0%,100%),
+    -0.25rem 0 1rem 0 hsla(0,0%,0%,0.3);
+  color: hsl(0,0%,100%);
+  width: 12.5em; /* Increased from 10.3em */
+  height: 8.2em; /* Increased from 6.8em */
+  transform: translate3d(0,0,0);
+  margin: 20px 0;
+}
+
+.card__info,
+.card__chip-texture,
+.card__texture {
+  position: absolute;
+}
+
+.card__chip-texture,
+.card__texture {
+  animation-name: texture;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+}
+
+.card__info {
+  font: 0.85em/1 "DM Sans", sans-serif; /* Slightly larger font */
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 1rem; /* Increased padding */
+  inset: 0;
+}
+
+.card__logo,
+.card__number {
+  width: 100%;
+}
+
+.card__logo {
+  font-weight: bold;
+  font-style: italic;
+  font-size: 1.05em; /* Slightly larger logo */
+}
+
+.card__chip {
+  background-image: linear-gradient(hsl(42, 55%, 56%),hsl(24, 77%, 69%));
+  border-radius: 0.25rem; /* Slightly larger */
+  box-shadow: 0 0 0 0.06rem hsla(0,0%,0%,0.5) inset;
+  width: 1.5rem; /* Increased from 1.25rem */
+  height: 1.5rem; /* Increased from 1.25rem */
+  transform: translate3d(0,0,0);
+}
+
+.card__chip-lines {
+  width: 100%;
+  height: auto;
+}
+
+.card__chip-texture {
+  background-image: linear-gradient(-80deg,hsla(0,0%,100%,0),hsla(0,0%,100%,0.6) 48% 52%,hsla(0,0%,100%,0));
+}
+
+.card__type {
+  align-self: flex-end;
+  margin-left: auto;
+  font-size: 0.9em; /* Slightly larger */
+}
+
+.card__digit-group,
+.card__exp-date,
+.card__name {
+  background: linear-gradient(hsl(0,0%,100%),hsl(0,0%,85%) 15% 55%,hsl(0,0%,70%) 70%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: "Courier Prime", monospace;
+  filter: drop-shadow(0 0.06rem hsla(0,0%,0%,0.3));
+}
+
+.card__number {
+  font-size: 0.95rem; /* Increased from 0.8rem */
+  display: flex;
+  justify-content: space-between;
+}
+
+.card__valid-thru,
+.card__name {
+  text-transform: uppercase;
+}
+
+.card__valid-thru,
+.card__exp-date {
+  margin-bottom: 0.3rem; /* Slightly more spacing */
+  width: 50%;
+}
+
+.card__valid-thru {
+  font-size: 0.35rem; /* Slightly larger */
+  padding-right: 0.3rem; /* Slightly more padding */
+  text-align: right;
+}
+
+.card__exp-date,
+.card__name {
+  font-size: 0.7rem; /* Slightly larger */
+}
+
+.card__exp-date {
+  padding-left: 0.3rem; /* Slightly more padding */
+}
+
+.card__name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  width: 7.5rem; /* Increased from 6.25rem */
+}
+
+.card__vendor,
+.card__vendor:before,
+.card__vendor:after {
+  position: absolute;
+}
+
+.card__vendor {
+  right: 0.45rem; /* Adjusted positioning */
+  bottom: 0.45rem; /* Adjusted positioning */
+  width: 3rem; /* Increased from 2.55rem */
+  height: 1.8rem; /* Increased from 1.5rem */
+}
+
+.card__vendor:before,
+.card__vendor:after {
+  border-radius: 50%;
+  content: "";
+  display: block;
+  top: 0;
+  width: 1.8rem; /* Increased from 1.5rem */
+  height: 1.8rem; /* Increased from 1.5rem */
+}
+
+.card__vendor:before {
+  background-color: #e71d1a;
+  left: 0;
+}
+
+.card__vendor:after {
+  background-color: #fa5e03;
+  box-shadow: -1.25rem 0 0 #f59d1a inset; /* Adjusted shadow */
+  right: 0;
+}
+
+.card__vendor-sr {
+  clip: rect(1px,1px,1px,1px);
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+}
+
+.card__texture {
+  animation-name: texture;
+  background-image: linear-gradient(-80deg,hsla(0,0%,100%,0.3) 25%,hsla(0,0%,100%,0) 45%);
+}
+
+@keyframes rotate {
+  from,
+  to {
+    animation-timing-function: ease-in;
+    box-shadow:
+      0 0 0 hsl(0,0%,80%),
+      0.12rem 0 0 hsl(0,0%,100%),
+      -0.25rem 0 0.9rem 0 hsla(0,0%,0%,0.3);
+    transform: rotateY(-10deg);
+  }
+  25%,
+  75% {
+    animation-timing-function: ease-out;
+    box-shadow:
+      0 0 0 hsl(0,0%,80%),
+      0 0 0 hsl(0,0%,100%),
+      -0.3rem -0.06rem 1.2rem 0.18rem hsla(0,0%,0%,0.3);
+    transform: rotateY(0deg);
+  }
+  50% {
+    animation-timing-function: ease-in;
+    box-shadow:
+      -0.12rem 0 0 hsl(0,0%,80%),
+      0 0 0 hsl(0,0%,100%),
+      -0.35rem -0.12rem 1.8rem 0.35rem hsla(0,0%,0%,0.3);
+    transform: rotateY(10deg);
+  }
+}
+
+@keyframes texture {
+  from,
+  to {
+    transform: translate3d(0,0,0);
+  }
+  50% {
+    transform: translate3d(-50%,0,0);
+  }
+}
+    
+    .price-summary {
+      position: relative;
+      z-index: 10;
+      margin-top: 24px;
+      font-size: 12px;
+      max-width: 240px;
+      text-align: center;
+    }
+    
+    .subtotal {
+      display: flex;
+      justify-content: space-between;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    
+    .total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-top: 4px;
+      color: white;
+    }
+    
+    .right-panel {
+      width: 100%;
+      padding: 32px;
+      overflow-y: auto;
+    }
+    
+    @media (min-width: 768px) {
+      .right-panel {
+        width: 50%;
+        
+      }
+    }
+    
+    .form-container {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      color: #374151;
+      font-size: 14px;
+    }
+    
+    .form-label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+    }
+    
+    .payment-methods {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    
+    .payment-method {
+      cursor: pointer;
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #d1d5db;
+      transition: all 0.3s;
+    }
+    
+    .payment-method.active {
+      border-color: #3b82f6;
+      border-width: 2px;
+      background-color: #eff6ff;
+    }
+    
+    .paypal-text {
+      color: #1d4ed8;
+      font-size: 18px;
+      font-style: italic;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    
+    .payment-description {
+      font-size: 12px;
+      color: #6b7280;
+      text-align: center;
+    }
+    
+    .card-icons {
+      display: flex;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    
+    .card-icon {
+      width: 16px;
+      height: 12px;
+      border-radius: 2px;
+    }
+    
+    .icon-orange {
+      background-color: #f97316;
+    }
+    
+    .icon-blue {
+      background-color: #1e40af;
+    }
+    
+    .icon-red {
+      background-color: #dc2626;
+    }
+    
+    .icon-yellow {
+      background-color: #eab308;
+    }
+    
+    .payment-icon {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+    
+    .payment-name {
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .payment-form {
+      display: block;
+    }
+    
+    .payment-form.hidden {
+      display: none;
+    }
+    
+    .paypal-info {
+      background-color: #dbeafe;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #bfdbfe;
+    }
+    
+    .paypal-message {
+      font-size: 12px;
+      color: #374151;
+      margin-bottom: 12px;
+    }
+    
+    .paypal-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0;
+    }
+    
+    .paypal-display {
+      background-color: white;
+      padding: 12px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    }
+    
+    .paypal-redirect {
+      font-size: 12px;
+      text-align: center;
+      color: #6b7280;
+      margin-top: 12px;
+    }
+    
+    .card-logos {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    
+    .card-logos img {
+      height: 24px;
+      object-fit: contain;
+    }
+    
+    .card-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    
+    input, select {
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #374151;
+      outline: none;
+    }
+    
+    input:focus, select:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+    }
+    
+    .card-number {
+      flex-grow: 1;
+      min-width: 180px;
+    }
+    
+    .expiry {
+      width: 80px;
+    }
+    
+    .cvc {
+      width: 96px;
+    }
+    
+    .name-input {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+    
+    .address-label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #374151;
+    }
+    
+    .address-input {
+      width: 100%;
+      margin-bottom: 8px;
+    }
+    
+    .optional-input {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+    
+    .city-state {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    
+    .city-input, .state-input {
+      flex-grow: 1;
+      min-width: 140px;
+    }
+    
+    .country-select {
+      width: 100%;
+      margin-bottom: 24px;
+    }
+    
+    .other-method {
+      background-color: #f9fafb;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      text-align: center;
+    }
+    
+    .donate-button {
+      width: 100%;
+      background-color: #2563eb;
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      padding: 12px 0;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+    }
+    
+    .donate-button:hover {
+      background-color: #1d4ed8;
+    }
+    
+    .terms {
+      font-size: 12px;
+      text-align: center;
+      color: #6b7280;
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+<button class="back-button" onclick="goBack()">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+    <section class="section-PYT">
+      
+        <div class="charity-logo-PYT">
+            <h2>UNITY <span>HANDS</span> CHARITY</h2>
+        </div>
+        <span>choose a giving level</span>
+        <h1>make a difference today</h1>
+        <div class="cards-PYT">
+            <div class="card-PYT card-purple-PYT">
+                <div class="card-outer-PYT">
+                    <div class="card-inner-PYT">
+                        <span class="icon-PYT">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                                <path fill-rule="evenodd" d="M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6Zm4.5 7.5a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0v-2.25a.75.75 0 0 1 .75-.75Zm3.75-1.5a.75.75 0 0 0-1.5 0v4.5a.75.75 0 0 0 1.5 0V12Zm2.25-3a.75.75 0 0 1 .75.75v6.75a.75.75 0 0 1-1.5 0V9.75A.75.75 0 0 1 13.5 9Zm3.75-1.5a.75.75 0 0 0-1.5 0v9a.75.75 0 0 0 1.5 0v-9Z" clip-rule="evenodd" />
+                            </svg>
+                        </span>
+                        <p class="title-PYT">basic support</p>
+                        <p class="price-PYT"><span class="price-PYT price-number-PYT"><span class="price-PYT price-dolar-PYT">$</span>25</span></p>
+                        <p class="impact-text-PYT">Provides meals for 10 families</p>
+
+                        <ul>
+                            <li>Feed a family for one week</li>
+                            <li>Provide school supplies</li>
+                            <li>Support local community programs</li>
+                        </ul>
+                    </div>
+                    <a href="#">donate now <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                            <path fill-rule="evenodd" d="M12.97 3.97a.75.75 0 0 1 1.06 0l7.5 7.5a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 1 1-1.06-1.06l6.22-6.22H3a.75.75 0 0 1 0-1.5h16.19l-6.22-6.22a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="card-PYT card-red-PYT active-PYT">
+                <div class="card-outer-PYT">
+                    <div class="card-inner-PYT">
+                        <span class="icon-PYT">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                                <path d="M5.25 6.375a4.125 4.125 0 1 1 8.25 0 4.125 4.125 0 0 1-8.25 0ZM2.25 19.125a7.125 7.125 0 0 1 14.25 0v.003l-.001.119a.75.75 0 0 1-.363.63 13.067 13.067 0 0 1-6.761 1.873c-2.472 0-4.786-.684-6.76-1.873a.75.75 0 0 1-.364-.63l-.001-.122ZM18.75 7.5a.75.75 0 0 0-1.5 0v2.25H15a.75.75 0 0 0 0 1.5h2.25v2.25a.75.75 0 0 0 1.5 0v-2.25H21a.75.75 0 0 0 0-1.5h-2.25V7.5Z" />
+                            </svg>
+                        </span>
+                        <p class="title-PYT">community champion</p>
+                        <p class="price-PYT"><span class="price-PYT price-number-PYT"><span class="price-PYT price-dolar-PYT">$</span>50</span></p>
+                        <p class="impact-text-PYT">Supports an entire community project</p>
+
+                        <ul>
+                            <li>Fund educational programs</li>
+                            <li>Provide medical supplies</li>
+                            <li>Support shelter initiatives</li>
+                            <li>Monthly impact report</li>
+                        </ul>
+                    </div>
+                    <a href="#">donate now <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                            <path fill-rule="evenodd" d="M12.97 3.97a.75.75 0 0 1 1.06 0l7.5 7.5a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 1 1-1.06-1.06l6.22-6.22H3a.75.75 0 0 1 0-1.5h16.19l-6.22-6.22a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="card-PYT card-green-PYT">
+                <div class="card-outer-PYT">
+                    <div class="card-inner-PYT">
+                        <span class="icon-PYT">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                                <path fill-rule="evenodd" d="M9 4.5a.75.75 0 0 1 .721.544l.813 2.846a3.75 3.75 0 0 0 2.576 2.576l2.846.813a.75.75 0 0 1 0 1.442l-2.846.813a3.75 3.75 0 0 0-2.576 2.576l-.813 2.846a.75.75 0 0 1-1.442 0l-.813-2.846a3.75 3.75 0 0 0-2.576-2.576l-2.846-.813a.75.75 0 0 1 0-1.442l2.846-.813A3.75 3.75 0 0 0 7.466 7.89l.813-2.846A.75.75 0 0 1 9 4.5ZM18 1.5a.75.75 0 0 1 .728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 0 1 0 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 0 1-1.456 0l-.258-1.036a2.625 2.625 0 0 0-1.91-1.91l-1.036-.258a.75.75 0 0 1 0-1.456l1.036-.258a2.625 2.625 0 0 0 1.91-1.91l.258-1.036A.75.75 0 0 1 18 1.5ZM16.5 15a.75.75 0 0 1 .712.513l.394 1.183c.15.447.5.799.948.948l1.183.395a.75.75 0 0 1 0 1.422l-1.183.395c-.447.15-.799.5-.948.948l-.395 1.183a.75.75 0 0 1-1.422 0l-.395-1.183a1.5 1.5 0 0 0-.948-.948l-1.183-.395a.75.75 0 0 1 0-1.422l1.183-.395c.447-.15.799-.5.948-.948l.395-1.183A.75.75 0 0 1 16.5 15Z" clip-rule="evenodd" />
+                            </svg>
+                        </span>
+                        <p class="title-PYT">hope builder</p>
+                        <p class="price-PYT"><span class="price-PYT price-number-PYT"><span class="price-PYT price-dolar-PYT">$</span>100</span></p>
+                        <p class="impact-text-PYT">Transforms lives in multiple communities</p>
+
+                        <ul>
+                            <li>Build sustainable infrastructure</li>
+                            <li>Fund long-term education programs</li>
+                            <li>Emergency disaster response</li>
+                        </ul>
+                    </div>
+                    <a href="#">donate now <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                            <path fill-rule="evenodd" d="M12.97 3.97a.75.75 0 0 1 1.06 0l7.5 7.5a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 1 1-1.06-1.06l6.22-6.22H3a.75.75 0 0 1 0-1.5h16.19l-6.22-6.22a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+  <main class="container">
+    <!-- Left panel -->
+    <section class="left-panel">
+      <img alt="Decorative abstract lines" src="../../images/download (4).jpeg"/>
+      
+      
+      <div class="heading">
+        <h2>Secure Donation</h2>
+        <p>Your donation information is encrypted and secure</p>
+      </div>
+      
+      <!-- Credit Card -->
+      <div class="card">
+        <div class="card__info">
+          <div class="card__logo">Charity Only</div>
+          <div class="card__chip">
+            <svg class="card__chip-lines" role="img" width="20px" height="20px" viewBox="0 0 100 100" aria-label="Chip">
+              <g opacity="0.8">
+                <polyline points="0,50 35,50" fill="none" stroke="#000" stroke-width="2" />
+                <polyline points="0,20 20,20 35,35" fill="none" stroke="#000" stroke-width="2" />
+                <polyline points="50,0 50,35" fill="none" stroke="#000" stroke-width="2" />
+                <polyline points="65,35 80,20 100,20" fill="none" stroke="#000" stroke-width="2" />
+                <polyline points="100,50 65,50" fill="none" stroke="#000" stroke-width="2" />
+                <polyline points="35,35 65,35 65,65 35,65 35,35" fill="none" stroke="#000" stroke-width="2" />
+                <polyline points="0,80 20,80 35,65" fill="none" stroke="#000" stroke-width="2" />
+                <polyline points="50,100 50,65" fill="none" stroke="#000" stroke-width="2" />
+                <polyline points="65,65 80,80 100,80" fill="none" stroke="#000" stroke-width="2" />
+              </g>
+            </svg>
+            <div class="card__chip-texture"></div>
+          </div>
+          <div class="card__type">debit</div>
+          <div class="card__number">
+            <span class="card__digit-group">0000</span>
+            <span class="card__digit-group">0021</span>
+            <span class="card__digit-group">4748</span>
+            <span class="card__digit-group">3647</span>
+          </div>
+          <div class="card__valid-thru" aria-label="Valid thru">Valid<br>thru</div>
+          <div class="card__exp-date"><time datetime="2038-01">01/38</time></div>
+          <div class="card__name" aria-label="Dee Stroyer">Dee Stroyer</div>
+          <div class="card__vendor" role="img" aria-labelledby="card-vendor">
+            <span id="card-vendor" class="card__vendor-sr">Mastercard</span>
+          </div>
+        </div>
+        <div class="card__texture"></div>
+      </div>
+      
+      <div class="price-summary">
+        <div class="subtotal">
+          <span>Donation Amount</span>
+          <span id="donation-amount">$50.00</span>
+        </div>
+        <div class="total">
+          <span>Total</span>
+          <span id="total-amount">$50.00</span>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Right panel -->
+    <section class="right-panel">
+      <form class="form-container" id="donation-form">
+        <!-- Payment method selection -->
+        <div>
+          <label class="form-label">
+            Select payment method
+          </label>
+          <div class="payment-methods">
+            <!-- PayPal option -->
+            <label class="payment-method active" id="paypal-label">
+              <input aria-checked="true" checked class="hidden" name="payment-type" type="radio" value="paypal"/>
+              <div class="paypal-text">PayPal</div>
+              <div class="payment-description">Pay securely with your PayPal account</div>
+            </label>
+            
+            <!-- Credit card option -->
+            <label class="payment-method" id="card-label">
+              <input aria-checked="false" class="hidden" name="payment-type" type="radio" value="card"/>
+              <div class="payment-name">Credit/Debit Card</div>
+              <div class="card-icons">
+                <div class="card-icon icon-orange"></div>
+                <div class="card-icon icon-blue"></div>
+                <div class="card-icon icon-red"></div>
+                <div class="card-icon icon-yellow"></div>
+              </div>
+            </label>
+            
+            <!-- Apple Pay -->
+            <label class="payment-method" id="applepay-label">
+              <input aria-checked="false" class="hidden" name="payment-type" type="radio" value="applepay"/>
+              <i class="fab fa-apple payment-icon"></i>
+              <div class="payment-name">Apple Pay</div>
+            </label>
+            
+            <!-- Google Pay -->
+            <label class="payment-method" id="googlepay-label">
+              <input aria-checked="false" class="hidden" name="payment-type" type="radio" value="googlepay"/>
+              <i class="fab fa-google payment-icon"></i>
+              <div class="payment-name">Google Pay</div>
+            </label>
+          </div>
+        </div>
+        
+        <!-- PayPal form (shown by default) -->
+        <div id="paypal-form" class="payment-form">
+          <div class="paypal-info">
+            <p class="paypal-message">You will be redirected to PayPal to complete your donation securely.</p>
+            <div class="paypal-logo">
+              <div class="paypal-display">
+                <span class="paypal-text">PayPal</span>
+              </div>
+            </div>
+            <p class="paypal-redirect">Click "Donate Now" below to continue to PayPal</p>
+          </div>
+        </div>
+        
+        <!-- Credit card form (hidden by default) -->
+        <div id="card-form" class="payment-form hidden">
+          <div class="card-logos">
+            <img alt="Credit card logos" src="https://storage.googleapis.com/a1aa/image/e585d93e-f5a1-4da9-01e8-aa559f698a8d.jpg"/>
+          </div>
+          <div class="card-inputs">
+            <input aria-label="Card number" class="card-number" placeholder="0000 0000 0000 0000" type="text"/>
+            <input aria-label="Expiry date" class="expiry" placeholder="MM/YY" type="text"/>
+            <input aria-label="CVC" class="cvc" placeholder="3-digit code" type="text"/>
+          </div>
+          <input aria-label="Name on card" class="name-input" placeholder="e.g Irakli Beridze" type="text"/>
+          <label class="address-label">
+            Address
+          </label>
+          <input aria-label="Street address or P.O box" class="address-input" placeholder="Street address or P.O box" type="text"/>
+          <input aria-label="Apartment, suite, unit, building (Optional)" class="optional-input" placeholder="Apt., suite, unit, building (Optional)" type="text"/>
+          <div class="city-state">
+            <input aria-label="City" class="city-input" placeholder="City" type="text"/>
+            <input aria-label="State, province, region" class="state-input" placeholder="State, province, region" type="text"/>
+          </div>
+          <select aria-label="Select country" class="country-select">
+            <option disabled selected>Select country</option>
+            <option>United States</option>
+            <option>Canada</option>
+            <option>United Kingdom</option>
+            <option>Australia</option>
+            <option>Other</option>
+          </select>
+        </div>
+        
+        <!-- Other payment methods forms -->
+        <div id="applepay-form" class="payment-form hidden">
+          <div class="other-method">
+            <i class="fab fa-apple payment-icon"></i>
+            <p class="payment-description">You'll complete your donation using Apple Pay after clicking Donate Now</p>
+          </div>
+        </div>
+        
+        <div id="googlepay-form" class="payment-form hidden">
+          <div class="other-method">
+            <i class="fab fa-google payment-icon"></i>
+            <p class="payment-description">You'll complete your donation using Google Pay after clicking Donate Now</p>
+          </div>
+        </div>
+        
+        <a href="https://www.paypal.com/signin?returnUri=https%3A%2F%2Fwww.paypal.com%2Fsignin%3FreturnUri%3Dhttps%253A%252F%252Fwww.paypal.com%252Fmyaccount%252Ftransfer%252Fhomepage%252Fexternal%252Fprofile%253FflowContextData%253DuehR5ZYDj4TRWCoPsLvXQd2QK3SyD6cyR6adGP1DevW-VMfFBQxkgBkXkzWikXDDGM-EpvQ5UAlKS1NLI9bgve31fgzvgoqfsGcb6FDjS6wF8EJ2ZZfro0wN4F3DZ61x8pqOfULUOKptM-jrFuunCEIF8CSowfoUPPJnsKxeVEqXTaoQ8EKMs1XbgxUfhuQv_mg2c-6Hh8DjNgvRYYoUC1lk4SyuzvarFr4gQ-ehmfpfVBMhPbbiPW-UUB9CsSswFLPY4C86q15nolSm79RfsrhvG27peLOT-gXFG2etrUAp0FqZ75CJ3v-00o_ExSv3tLhg18TFUrMheckdU1l7vCKShStGhvb2494zjlRrl8MDuO9iTDVafvjujy8TtIHIJbRrTN0njvnZab7_h2aYWUdk8ioVsQguGZ-jgaPFQyRDd3AkmS63DBp6sD1YTEOtgPndkEA0qUWhyPx_uvaPuojk2SPoRx0Pa0fOn0hNbYreSbYuLb1tWD0Q4_QsqpSbxTYAJU673j6M34xfC-0maCabREHCaQl1JaIEzny1yR1Uw_SgrQ7PVTJg716Rga1ZOdHMruImnWSfG1V8oPXll7THy3WA7V3X0rIs35Jfgt8n3fgLHQBrRZ5GIg_V3iRciwHoovCgteUto3rmkf4ZadxMMb3fnw7PdLiruVgIc1SVd73sh8yfy2CLqwcn-I1gP7PkLn370qz0dNXUUQpttrn4SmS_Mk5RhhU5BCUFdB4coiF5%26onboardData%3D%257B%2522country.x%2522%253A%2522GB%2522%252C%2522locale.x%2522%253A%2522en_GB%2522%252C%2522intent%2522%253A%2522paypalme%2522%252C%2522redirect_url%2522%253A%2522https%25253A%25252F%25252Fwww.paypal.com%25252Fmyaccount%25252Ftransfer%25252Fhomepage%25252Fexternal%25252Fprofile%25253FflowContextData%25253DruB0PD2Y9m5SI6R5OuWBqsq-cKbqKmc0J6ulIxyJz0g3Va7CApCgVIp3C3XU6GF1crQIHxKTFj93gODRuYXJvamHZHtRd7cZLsAv6yRdeYLetooQUYe_IRg_VcEjcFlB5iyDWRFQQE-rVxPI4jiip78eKENXnF51e5sDOEGsn9Hdz8wEbtU4fNJEWTH6XI8_8cHlQRiiduG9tk5qOiIbKTeVSdG5SeZuP4QzwIkhebcmN_xU-DVbTaVCdtvK4_ANnMUZsCVv1WCw5v2STWak-vk7-1XRZAG1mUTjt5VLkWZ7Hi72mSLy_slmEcBss6DckQjdheww3sG3jB_-ZquWuaLTk_ZgB8iLl50-lfDqQ_YincvFOd23u0KkoWwdPqfnCfWTgRI8TDnNaochKRvMlRj97T5qJ_TmGAFcJwdZ6pOUg1POnVKnOM_w3sCCTjQgaysKHPeSa1gqDxyHp1xwDMfb-FpBhYiLjXDmfD2ERSuSU7j8ZB-YYCRnnbYEcYf0pqsP7N3P6Djdx262Y0cOaCSshV8pdsDdK8CQVNndXvnQvbWV63eywrYY7kUpuvOKOoNVMj9OVqUoSU28P9k7bYi7QEAO60ENWqKZ_uSw3jVjOkh24Jcn4FkCnEqMv4gwypS1GDsDUPKhs4xBCWrXiDjBDQPb9FGtKdoBRup7V98AqJPu%2522%252C%2522sendMoneyText%2522%253A%2522You%2527re%252520sending%252520OPEJO%252520ALLAN%252520SOLOMON%2522%257D&ctxId=ul40f03df5a68443ca841b02c0e9bb4ca2" class="donate-button" id="donate-button">
+          Donate Now
+        </a>
+        
+        <p class="terms">
+          Your donation helps support our mission. All donations are tax-deductible to the extent allowed by law.
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+ const cardsPYT = document.querySelectorAll(".card-PYT");
+        cardsPYT.forEach((item) => {
+            item.addEventListener("mouseover", () => {
+                cardsPYT.forEach((el) => el.classList.remove("active-PYT"));
+                item.classList.add("active-PYT");
+            });
+        });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      // Get all payment method labels and forms
+      const paymentLabels = document.querySelectorAll('.payment-method');
+      const paymentForms = document.querySelectorAll('.payment-form');
+      const donateButton = document.getElementById('donate-button');
+      
+      // Add click event to each payment method label
+      paymentLabels.forEach(label => {
+        label.addEventListener('click', function() {
+          // Get the value of the radio input inside this label
+          const paymentType = this.querySelector('input').value;
+          
+          // Remove active class from all labels
+          paymentLabels.forEach(l => l.classList.remove('active'));
+          
+          // Add active class to clicked label
+          this.classList.add('active');
+          
+          // Hide all payment forms
+          paymentForms.forEach(form => form.classList.add('hidden'));
+          
+          // Show the selected payment form
+          document.getElementById(`${paymentType}-form`).classList.remove('hidden');
+          
+          // Update the donate button link based on payment method
+          updateDonateButtonLink(paymentType);
+        });
+      });
+      
+      // Function to update donate button link based on payment method
+      function updateDonateButtonLink(paymentType) {
+        let link = "#";
+        
+        switch(paymentType) {
+          case 'paypal':
+            link = 'https://www.paypal.com/donate';
+            break;
+          case 'card':
+            link = 'https://stripe.com/checkout';
+            break;
+          case 'applepay':
+            link = 'https://apple.com/apple-pay/';
+            break;
+          case 'googlepay':
+            link = 'https://pay.google.com/';
+            break;
+          default:
+            link = 'https://www.paypal.com/donate';
+        }
+        
+        donateButton.href = link;
+      }
+      
+      // Form submission
+      document.getElementById('donation-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Thank you for your donation! In a real application, this would process your payment.');
+      });
+    });
+    
+    // Function to go back to previous page
+    function goBack() {
+      window.history.back();
+    }
+  </script>
+</body>
+</html>

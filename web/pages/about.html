@@ -1,0 +1,549 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   About us 
+  </title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&amp;family=Roboto&amp;display=swap" rel="stylesheet"/>
+  <style>
+    /* Base styles */
+    body {
+     font-family: 'Open Sans', sans-serif;
+       background: linear-gradient(120deg, #f4f4eb,  #4B3C2A) ;
+      color: #000000;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .font-orbitron {
+      font-family: 'Orbitron', sans-serif;
+    }
+    
+    /* Header styles */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.875rem;
+      font-weight: 400;
+    }
+    
+    nav a {
+      text-decoration: none;
+      color: #000000;
+    }
+    
+    nav a:hover {
+      text-decoration: underline;
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      padding: 2px;
+      border: 2px solid #000000;
+      font-weight: 400;
+      border-radius: 60px;
+    }
+    
+    .logo-image {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+    
+    .contact-button {
+      background-color: #000000;
+      color: #ffffff;
+      font-size: 0.75rem;
+      border-radius: 9999px;
+      padding: 0.5rem 1.25rem;
+      font-weight: 400;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .contact-button:hover {
+      background-color: #1f2937;
+    }
+    
+    .back-button {
+      background-color: transparent;
+      color: #000000;
+      font-size: 0.875rem;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0;
+    }
+    
+    .back-button:hover {
+      text-decoration: underline;
+    }
+    
+    /* Main content container */
+    main {
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 0 1.5rem;
+    }
+    
+    /* First section */
+    .about-section {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      position: relative;
+      padding: 2rem;
+      border-radius: 24px;
+      overflow: hidden;
+       box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.25), 
+                        0 -4px 10px rgba(0, 0, 0, 0.22),
+                        inset 0 2px 4px rgba(255, 255, 255, 0.3);
+    }
+    
+    .about-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../../images/download (11).jpeg');
+  background-size: cover;
+  background-position: center;
+  opacity: 1;
+  z-index: -1;
+  
+}
+    
+    @media (min-width: 768px) {
+        .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      padding: 0px 20px 0px 1px;
+      border: 2px solid #2009099f;
+      font-weight: 400;
+      border-radius: 60px;
+       background: linear-gradient(90deg, #ffffff,  #f4f4eb);
+    }
+    
+        .logo-image {
+      width: 60px;
+      height: 60px;
+      border: 0px solid #2009099f;
+      border-radius: 50%;
+    }
+      .about-section {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+    }
+    
+    .about-title {
+      grid-column: span 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 1rem;
+    }
+    
+    .title-text {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 72px;
+      line-height: 72px;
+      text-transform: uppercase;
+      letter-spacing: -0.025em;
+    }
+    
+    .subtitle-text {
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 16px;
+      max-width: 160px;
+    }
+    
+    .about-image {
+      grid-column: span 5;
+      display: flex;
+      justify-content: center;
+    }
+    
+    .main-image {
+      border-radius: 60px;
+      border: 2px solid #ffffff6b;
+      object-fit: cover;
+      width: 100%;
+      max-width: 600px;
+      height: 300px;
+    }
+    
+    .philosophy-section {
+      grid-column: span 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 0.75rem;
+    }
+    
+    .philosophy-image {
+      border-radius: 24px;
+      object-fit: cover;
+      width: 100%;
+      max-width: 300px;
+      height: 120px;
+    }
+    
+    .philosophy-title {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 20px;
+      line-height: 24px;
+      font-weight: 700;
+    }
+    
+    .philosophy-text {
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 16px;
+      max-width: 300px;
+    }
+    
+    /* Principals section */
+    .principals-section {
+      margin-top: 5rem;
+      background-color: #E6E1DD;
+      border-radius: 24px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    
+    @media (min-width: 768px) {
+      .principals-section {
+        flex-direction: row;
+        padding: 3rem;
+      }
+    }
+    
+    .principal-card {
+      flex-shrink: 0;
+      max-width: 180px;
+    }
+    
+    @media (min-width: 768px) {
+      .principal-card {
+        max-width: 220px;
+      }
+    }
+    
+    .principal-image {
+      border-radius: 24px;
+      object-fit: cover;
+      width: 100%;
+      height: auto;
+    }
+    
+    .principal-info {
+      margin-top: 1rem;
+      text-align: center;
+    }
+    
+    @media (min-width: 768px) {
+      .principal-info.left {
+        text-align: left;
+      }
+      
+      .principal-info.right {
+        text-align: right;
+      }
+    }
+    
+    .principal-name {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 18px;
+      line-height: 22px;
+      font-weight: 700;
+    }
+    
+    .principal-title {
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 16px;
+      text-transform: uppercase;
+    }
+    
+    .center-card {
+      background-color: #ffffff;
+      border-radius: 24px;
+      padding: 1.5rem;
+      max-width: 400px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    @media (min-width: 768px) {
+      .center-card {
+        margin-top: -300;
+        padding: 2.5rem;
+        text-align: left;
+        align-items: flex-start;
+      }
+    }
+    
+    .center-title {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 28px;
+      line-height: 32px;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    
+    .center-image {
+      border-radius: 24px;
+      object-fit: cover;
+      width: 100%;
+      max-width: 300px;
+      height: 100px;
+      margin-bottom: 1rem;
+    }
+    
+    .center-text {
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 16px;
+      max-width: 300px;
+    }
+    
+    /* New Impact Section */
+    .impact-section {
+      margin: 5rem 0;
+      padding: 2rem;
+      background-color: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+    
+    .impact-title {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 32px;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    
+    @media (min-width: 768px) {
+      .impact-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    .impact-card {
+      text-align: center;
+      padding: 1.5rem;
+    }
+    
+    .impact-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #000000;
+    }
+    
+    .impact-number {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    
+    .impact-text {
+      font-size: 0.875rem;
+      line-height: 1.4;
+    }
+    
+    /* New CTA Section */
+    .cta-section {
+      background-color: #000000;
+      color: #ffffff;
+      padding: 3rem 2rem;
+      border-radius: 24px;
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+    
+    .cta-title {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 28px;
+      margin-bottom: 1.5rem;
+    }
+    
+    .cta-text {
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .cta-button {
+      background-color: #ffffff;
+      color: #000000;
+      font-size: 1rem;
+      border-radius: 9999px;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .cta-button:hover {
+      background-color: #f4f4eb;
+      transform: translateY(-2px);
+    }
+  </style>
+ </head>
+ <body>
+  <header>
+   <button class="back-button" onclick="history.back()">
+    <i class="fas fa-arrow-left"></i> Back
+   </button>
+   <div class="logo-container">
+    <img alt="Circular logo with beige background and a small design in center" class="logo-image" height="20" src="/images/ZpWzLqZa_400x400.jpeg" width="20"/>
+    <span>
+     Save with us
+    </span>
+   </div>
+   <button class="contact-button" type="button">
+    Donate Now
+   </button>
+  </header>
+  <main>
+   <section class="about-section">
+    <div class="about-title">
+     <h1 class="title-text">
+      KNOW
+      <br/>
+      US
+       <br/>
+      more!
+     </h1>
+     <p class="subtitle-text">
+      Compassionate Aid and Sustainable Development
+     </p>
+     <p class="subtitle-text">
+      Making a Difference: Initiatives focused on education, healthcare, and community empowerment.
+     </p>
+    </div>
+    <div class="about-image">
+     <img alt="Community volunteers working together in a charitable project" class="main-image" height="200" src="/images/Give a hand!.jpg" width="600"/>
+    </div>
+    <div class="philosophy-section">
+     <img alt="Community center with people receiving aid and support" class="philosophy-image" height="120" src="/images/FACT CHECK_ Is This a Photograph of an Orphan Lying in Her Mother's Chalk Outline_.jpg" width="300"/>
+     <h2 class="philosophy-title">
+      Our Mission
+     </h2>
+     <p class="philosophy-text">
+      At HopeForAll, we believe in creating sustainable, compassionate solutions that empower communities and transform lives.
+     </p>
+    </div>
+   </section>
+   <section class="principals-section">
+    <div class="principal-card">
+     <img alt="Portrait of Sarah Johnson, founder and director, wearing professional attire" class="principal-image" height="300" src="/images/Adobe Express - file (9).png" width="220"/>
+     <div class="principal-info left">
+      <h3 class="principal-name">
+       Sarah Johnson
+      </h3>
+      <p class="principal-title">
+       FOUNDER AND DIRECTOR
+      </p>
+     </div>
+    </div>
+    <div class="center-card">
+     <h2 class="center-title">
+      MEET OUR LEADERS
+     </h2>
+     <img alt="Community development project showing positive impact" class="center-image" height="40" src="https://storage.googleapis.com/a1aa/image/23e24253-a50a-411f-6c45-a04f9f3b964d.jpg" width="300"/>
+     <p class="center-text">
+      As director, Sarah oversees the day-to-day operations of HopeForAll and the implementation of our community programs and sustainable development initiatives.
+     </p>
+    </div>
+    <div class="principal-card">
+     <img alt="Portrait of Michael Chen, co-founder and programs director" class="principal-image" height="300" src="https://storage.googleapis.com/a1aa/image/a177d996-7e37-4990-1e8a-738c33271b68.jpg" width="220"/>
+     <div class="principal-info right">
+      <h3 class="principal-name">
+       Michael Chen
+      </h3>
+      <p class="principal-title">
+       CO-FOUNDER AND PROGRAMS DIRECTOR
+      </p>
+     </div>
+    </div>
+   </section>
+   
+   <!-- New Impact Section -->
+   <section class="impact-section">
+     <h2 class="impact-title">Our Impact</h2>
+     <div class="impact-grid">
+       <div class="impact-card">
+         <div class="impact-icon">
+           <i class="fas fa-graduation-cap"></i>
+         </div>
+         <div class="impact-number">5,000+</div>
+         <p class="impact-text">Children provided with educational resources and scholarships</p>
+       </div>
+       <div class="impact-card">
+         <div class="impact-icon">
+           <i class="fas fa-heartbeat"></i>
+         </div>
+         <div class="impact-number">12,000+</div>
+         <p class="impact-text">People received healthcare services through our medical camps</p>
+       </div>
+       <div class="impact-card">
+         <div class="impact-icon">
+           <i class="fas fa-hand-holding-water"></i>
+         </div>
+         <div class="impact-number">25+</div>
+         <p class="impact-text">Communities transformed through sustainable development projects</p>
+       </div>
+     </div>
+   </section>
+   
+   <!-- New CTA Section -->
+   <section class="cta-section">
+     <h2 class="cta-title">Join Us in Making a Difference</h2>
+     <p class="cta-text">Your support enables us to continue our vital work in communities around the world. Together, we can create lasting change and build a brighter future for all.</p>
+     <button class="cta-button">Get Involved Today</button>
+   </section>
+   
+  </main>
+ </body>
+</html>

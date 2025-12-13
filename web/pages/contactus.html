@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - UnityHands Charity</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  integrity="sha512-…(your integrity hash)…"
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(#4B3C2A, #4B3C2A);
+            color: #F8F4E9;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styles */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background-color: #4B3C2A;
+            position: relative;
+            z-index: 9;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: #D9B88C;
+        }
+
+        .logo::before {
+            content: "📞";
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        .nav {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .nav a {
+            color: #F8F4E9;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover {
+            color: #D9B88C;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            transition: all 0.3s;
+            color: #F8F4E9;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .register-btn {
+            background-color: #F8F4E9;
+            color: #4B3C2A;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .register-btn:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            z-index: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            gap: 60px;
+            flex-grow: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Page Tag */
+        .page-tag {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            background-color: #F8F4E9;
+            color: #4B3C2A;
+            border: 1px solid #4B3C2A;
+        }
+
+        /* Heading */
+        .heading {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .heading h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            line-height: 1.1;
+            color: #F8F4E9;
+        }
+
+        .heading p {
+            font-size: 18px;
+            color: #D9B88C;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Contact Cards */
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .charity-card {
+            width: 300px;
+            background: rgba(248, 244, 233, 0.9);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 16px rgba(60, 52, 47, 0.1);
+            color: #4B3C2A;
+        }
+
+        .charity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(60, 52, 47, 0.15);
+        }
+
+        .icon-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100px;
+            width: 100px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: rgba(75, 60, 42, 0.1);
+        }
+
+        .icon-container i {
+            font-size: 2rem;
+            color: #4B3C2A;
+        }
+
+        .charity-card h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #4B3C2A;
+        }
+
+        .charity-card p {
+            margin-bottom: 12px;
+            color: #4B3C2A;
+        }
+
+        .contact-btn {
+            background-color: #4B3C2A;
+            color: #F8F4E9;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 16px;
+        }
+
+        .contact-btn:hover {
+            background-color: #3c342f;
+            transform: translateY(-2px);
+        }
+
+        /* Divider */
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #D9B88C, transparent);
+            margin: 40px auto;
+            width: 80%;
+        }
+
+        /* Additional Info */
+        .additional-info {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .additional-info h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #F8F4E9;
+        }
+
+        .info-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .info-card {
+            flex: 1;
+            min-width: 200px;
+            padding: 20px;
+        }
+
+        .info-card i {
+            font-size: 2.5rem;
+            color: #D9B88C;
+            margin-bottom: 16px;
+        }
+
+        .info-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #F8F4E9;
+        }
+
+        .info-card p {
+            color: #D9B88C;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #4B3C2A;
+            color: #F8F4E9;
+            padding: 40px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            margin-bottom: 16px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 16px;
+        }
+
+        .social-links a {
+            color: #F8F4E9;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #D9B88C;
+        }
+
+        /* Floating elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            background: #D9B88C;
+        }
+
+        .fe-1 {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            right: 10%;
+        }
+
+        .fe-2 {
+            width: 150px;
+            height: 150px;
+            bottom: 15%;
+            left: 5%;
+        }
+
+        .fe-3 {
+            width: 70px;
+            height: 70px;
+            top: 50%;
+            left: 15%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .heading h1 {
+                font-size: 36px;
+            }
+            
+            .cards-container {
+                gap: 20px;
+            }
+            
+            .charity-card {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 16px 20px;
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .nav {
+                display: none;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .heading h1 {
+                font-size: 32px;
+            }
+            
+            .info-cards {
+                flex-direction: column;
+            }
+            
+            .floating-elements {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">Contact</div>
+        <nav>
+            <ul class="nav">
+                <li><a href="#" class="back-btn" onclick="goBack()">← Back</a></li>
+            </ul>
+        </nav>
+        <div class="header-right">
+            <button class="register-btn" onclick="location.href='paymen.html'">Donate Now</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Floating elements -->
+        <div class="floating-elements">
+            <div class="floating-element fe-1"></div>
+            <div class="floating-element fe-2"></div>
+            <div class="floating-element fe-3"></div>
+        </div>
+        
+        <!-- Page Tag -->
+        <div class="page-tag">
+            <span class="tag">
+                <i class="fas fa-hands-helping"></i> UNITYHANDS CHARITY
+            </span>
+        </div>
+
+        <!-- Heading -->
+        <div class="heading">
+            <h1>Reach Out to UnityHands<br>Together We Make a Difference</h1>
+            <p>Connect with us to learn how you can help transform lives through compassion and action</p>
+        </div>
+
+        <!-- Contact Cards -->
+        <div class="cards-container">
+            <!-- General Inquiries -->
+            <div class="charity-card">
+                <div class="icon-container">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>General Inquiries</h3>
+                <p>Have questions about our charity? Reach out to us.</p>
+                <p class="email">info@unityhands.org</p>
+                <p class="phone">(415) 931-1616</p>
+                <button class="contact-btn">Send Message</button>
+            </div>
+
+            <!-- Volunteer -->
+            <div class="charity-card">
+                <div class="icon-container">
+                    <i class="fas fa-handshake-angle"></i>
+                </div>
+                <h3>Volunteer</h3>
+                <p>Join our team of dedicated volunteers making an impact.</p>
+                <p class="email">volunteer@unityhands.org</p>
+                <p class="phone">+256 779 222731</p>
+                <p class="phone">+256 726 135613</p>
+                <button class="contact-btn">Join Our Team</button>
+            </div>
+
+            <!-- Partnerships -->
+            <div class="charity-card">
+                <div class="icon-container">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h3>Partnerships</h3>
+                <p>Explore collaboration opportunities with our charity.</p>
+                <p class="email">partners@unityhands.org</p>
+                <p class="phone">+256 779 222731</p>
+                <p class="phone">+256 726 135613</p>
+                <button class="contact-btn">Partner With Us</button>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Additional Info -->
+        <div class="additional-info">
+            <h2>Other Ways to Help</h2>
+            <div class="info-cards">
+                <div class="info-card">
+                    <i class="fas fa-donate"></i>
+                    <h3>Donate</h3>
+                    <p>Support our mission with a financial contribution</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-share-nodes"></i>
+                    <h3>Spread the Word</h3>
+                    <p>Share our cause with your network</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Events</h3>
+                    <p>Participate in our upcoming charity events</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>© 2023 UnityHands Charity. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://x.com/unity_hands_cha" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.tiktok.com/@unity_hands_charity_org" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="https://x.com/unity_hands_cha" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com/unity_hands_charity_org/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#" target="_blank"><i class="fa-brands fa-bluesky"></i></a>
+                <a href="#" target="_blank" ><i class="fab fa-linkedin-in"></i></a>
+                
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+</body>
+</html>

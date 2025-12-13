@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNITYHANDS stories</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient( #4B3C2A,  #4B3C2A) ;
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #4B3C2A;
+    position: relative;
+    z-index: 9; /* Reduced from 10 to 9 */
+}
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: #D9B88C;
+        }
+
+        .logo::before {
+            content: "🕯️";
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        .nav {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover {
+            color: #D9B88C;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .register-btn {
+            background-color: white;
+            color: #4B3C2A;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .register-btn:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            z-index: 1;
+    position: relative;
+            display: flex;
+            min-height: calc(100vh - 80px);
+            padding: 40px 40px 40px;
+            gap: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Circle behind left content */
+        .main-content::before {
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    border-radius: 50%;
+    background: #f8f4e92c;
+    top: 50%;
+    left: -300px;
+    transform: translateY(-50%);
+    z-index: 100; /* Increased from 11 to 10 (still higher than header's 9) */
+}
+
+        .left-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-width: 500px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .hero-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: #D9B88C;
+            border-radius: 2px;
+        }
+
+        .group-photo {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background: #D9B88C url('/images/ZpWzLqZa_400x400.jpeg') center/cover;
+            border-radius: 50%;
+            margin: 0 8px;
+            vertical-align: middle;
+        
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .hero-description {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 32px;
+            color: #E5E5E5;
+            max-width: 400px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 80px;
+        }
+
+        .btn-primary {
+            background-color: white;
+            color: #4B3C2A;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            padding: 12px 24px;
+            border: 1px solid white;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: #4B3C2A;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        .bottom-section {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .icon-container {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .icon-container:hover {
+            transform: rotate(10deg);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .lightbulb-icon {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .bottom-text {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #E5E5E5;
+            max-width: 300px;
+        }
+
+        .right-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slider-container {
+            top: 0;
+            width: 400px;
+            height: 600px;
+            position: relative;
+            border-radius: 20px;
+           
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-nav {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .slide-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .slide-dot.active {
+            background-color: white;
+            transform: scale(1.2);
+        }
+
+        .slide-dot:hover {
+            transform: scale(1.3);
+        }
+
+        .slide-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .slide-control:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slide-control.prev {
+            left: 15px;
+        }
+
+        .slide-control.next {
+            right: 15px;
+        }
+
+        .slide-control svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        /* Floating bubbles */
+        .floating-bubbles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(217, 184, 140, 0.15);
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px);
+            }
+            50% {
+                transform: translateY(-40px) translateX(-10px);
+            }
+            75% {
+                transform: translateY(-20px) translateX(10px);
+            }
+        }
+
+        /* Additional Content Section */
+        .additional-content {
+            background: linear-gradient(to bottom, #4B3C2A, #F8F4E9);
+            padding: 80px 40px;
+            margin-top: -2px;
+            position: relative;
+        }
+
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 50px;
+            color: white;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: #D9B88C;
+            border-radius: 2px;
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .person-card {
+            width: 280px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .person-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .person-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #4B3C2A, #D9B88C);
+        }
+
+        .person-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            transition: all 0.5s ease;
+        }
+
+        .person-card:hover .person-image {
+            transform: scale(1.05);
+        }
+
+        .person-info {
+            padding: 20px;
+            color: #4B3C2A;
+        }
+
+        .person-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .person-name::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #D9B88C;
+        }
+
+        .person-role {
+            color: #D9B88C;
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .person-desc {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #666;
+        }
+
+        .story-section {
+            background-color: #F8F4E9;
+            padding: 80px 40px;
+            color: #4B3C2A;
+            position: relative;
+        }
+
+        .story-card {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-card::before {
+            content: "";
+
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            font-size: 200px;
+            color: #F8F4E9;
+            font-family: Georgia, serif;
+            line-height: 1;
+            z-index: 0;
+        }
+
+        .story-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #4B3C2A;
+            position: relative;
+            z-index: 1;
+        }
+
+        .story-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #D9B88C;
+            border-radius: 2px;
+        }
+
+        .story-content {
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-size: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .story-quote {
+            font-style: italic;
+            border-left: 3px solid #D9B88C;
+            padding-left: 20px;
+            margin: 25px 0;
+            color: #4B3C2A;
+            position: relative;
+            z-index: 1;
+            background: #F8F4E9;
+            padding: 20px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .story-quote::before {
+            content: "";
+
+            font-size: 60px;
+            color: #D9B88C;
+            font-family: Georgia, serif;
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            line-height: 1;
+        }
+
+        /* Decorative elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            background: #D9B88C;
+        }
+
+        .fe-1 {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            right: 10%;
+        }
+
+        .fe-2 {
+            width: 150px;
+            height: 150px;
+            bottom: 15%;
+            left: 5%;
+        }
+
+        .fe-3 {
+            width: 70px;
+            height: 70px;
+            top: 50%;
+            left: 15%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .main-content {
+                flex-direction: column;
+                padding: 40px 20px;
+                gap: 40px;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .slider-container {
+                width: 100%;
+                max-width: 400px;
+                height: 400px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .additional-content, .story-section {
+                padding: 60px 20px;
+            }
+            
+            /* Adjust circle for mobile */
+            .main-content::before {
+                width: 400px;
+                height: 400px;
+                left: -200px;
+                top: 20%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 16px 20px;
+            }
+
+            .nav {
+                display: none;
+            }
+            
+            .floating-elements {
+                display: none;
+            }
+            
+            /* Hide circle on small screens */
+            .main-content::before {
+                display: none;
+            }
+            
+            /* Hide bubbles on mobile */
+            .floating-bubbles {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">Storys</div>
+        <nav>
+            <ul class="nav">
+                <li><a href="#" class="back-btn" onclick="goBack()">← Back</a></li>
+            </ul>
+        </nav>
+        <div class="header-right">
+            <button class="register-btn" onclick="location.href='paymen.html'">Donate Now</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Floating bubbles container -->
+        <div class="floating-bubbles">
+            <!-- Left side bubbles -->
+            <div class="bubble" style="width: 40px; height: 40px; top: 20%; left: 10%; animation-delay: 0s;"></div>
+            <div class="bubble" style="width: 25px; height: 25px; top: 40%; left: 5%; animation-delay: 2s;"></div>
+            <div class="bubble" style="width: 60px; height: 60px; top: 60%; left: 15%; animation-delay: 4s;"></div>
+            <div class="bubble" style="width: 30px; height: 30px; top: 80%; left: 8%; animation-delay: 1s;"></div>
+            
+            <!-- Right side bubbles -->
+            <div class="bubble" style="width: 50px; height: 50px; top: 15%; right: 15%; animation-delay: 3s;"></div>
+            <div class="bubble" style="width: 35px; height: 35px; top: 35%; right: 10%; animation-delay: 0.5s;"></div>
+            <div class="bubble" style="width: 45px; height: 45px; top: 55%; right: 5%; animation-delay: 2.5s;"></div>
+            <div class="bubble" style="width: 20px; height: 20px; top: 75%; right: 12%; animation-delay: 1.5s;"></div>
+        </div>
+        
+        <div class="left-content">
+            <h1 class="hero-title">
+                The Power of <span class="group-photo"></span> Collective Giving
+            </h1>
+            <p class="hero-description">
+                At UNITYHANDS, we help people survive hard times. We provide safety, health resources, life supplies, and support the renovation of communities and infrastructure.
+            </p>
+            <div class="cta-buttons">
+                <button class="btn-primary">Donate Now</button>
+                <button class="btn-secondary">Our Mission</button>
+            </div>
+            <div class="bottom-section">
+                <div class="icon-container">
+                    <svg class="lightbulb-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6C7.8 12.16 7 10.63 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z"/>
+                        <path d="M9 21h6c.55 0 1-.45 1-1s-.45-1-1-1H9c-.55 0-1 .45-1 1s.45 1 1 1z"/>
+                        <path d="M10 19h4c.55 0 1-.45 1-1s-.45-1-1-1h-4c-.55 0-1 .45-1 1s.45 1 1 1z"/>
+                    </svg>
+                </div>
+                <p class="bottom-text">
+                    We believe in transparency. That's why we show you how every donation is spent, the difference you've made, and the gratitude of those we've helped.
+                </p>
+            </div>
+        </div>
+        <div class="right-content">
+            <div class="slider-container">
+                <div class="slide active" style="background-image: url('/images/Adobe Express - file (10).png');"></div>
+                <div class="slide" style="background-image: url('/images/Adobe Express - file.png');"></div>
+                <div class="slide" style="background-image: url('/images/Adobe Express - file (10).png');"></div>
+                <div class="slide" style="background-image: url('/images/Adobe Express - file.png');"></div>
+                <div class="slide" style="background-image: url('/images/Adobe Express - file (10).png');"></div>
+                
+                <div class="slide-control prev">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                    </svg>
+                </div>
+                <div class="slide-control next">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                    </svg>
+                </div>
+                
+                <div class="slide-nav">
+                    <div class="slide-dot active"></div>
+                    <div class="slide-dot"></div>
+                    <div class="slide-dot"></div>
+                    <div class="slide-dot"></div>
+                    <div class="slide-dot"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="additional-content">
+        <div class="floating-elements">
+            <div class="floating-element fe-1"></div>
+            <div class="floating-element fe-2"></div>
+            <div class="floating-element fe-3"></div>
+        </div>
+        <div class="content-wrapper">
+            <h2 class="section-title">Story Tellers</h2>
+            <div class="cards-container">
+                <div class="person-card">
+                    <div class="person-image" style="background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="person-info">
+                        <h3 class="person-name">Sarah Johnson</h3>
+                        <p class="person-role">Founder & Director</p>
+                        <p class="person-desc">Sarah founded UNITYHANDS after witnessing the devastating effects of poverty during her humanitarian work.</p>
+                    </div>
+                </div>
+                <div class="person-card">
+                    <div class="person-image" style="background-image: url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="person-info">
+                        <h3 class="person-name">Michael Chen</h3>
+                        <p class="person-role">Operations Manager</p>
+                        <p class="person-desc">Michael ensures our aid reaches those who need it most, coordinating logistics across three continents.</p>
+                    </div>
+                </div>
+                <div class="person-card">
+                    <div class="person-image" style="background-image: url('https://images.unsplash.com/photo-1580309237429-661ea7cd1d53?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="person-info">
+                        <h3 class="person-name">Amina Okeke</h3>
+                        <p class="person-role">Community Outreach</p>
+                        <p class="person-desc">Amina works directly with local communities to understand their needs and develop sustainable solutions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="story-section">
+        <div class="content-wrapper">
+            <h2 class="section-title" style="color: #4B3C2A;">Touching Stories</h2>
+            <div class="story-card">
+                <h3 class="story-title">Rebuilding After the Floods</h3>
+                <p class="story-content">When catastrophic flooding hit the small village of San Marcos, hundreds of families lost everything. With your support, UNITYHANDS provided emergency shelter, clean water, and helped rebuild homes and schools.</p>
+                
+                <blockquote class="story-quote">
+                    "Without the help from UNITYHANDS, we would still be struggling to find clean water and shelter. They didn't just provide aid—they gave us hope for the future."
+                    <br><br>- Maria, community leader
+                </blockquote>
+                
+                <p class="story-content">Thanks to generous donations, we were able to construct 35 new homes and repair the local school within six months. The community now has better flood defenses and an emergency response plan for future disasters.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Back button functionality
+        function goBack() {
+            window.history.back();
+        }
+
+        // Slider functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.slide-dot');
+            const prevBtn = document.querySelector('.slide-control.prev');
+            const nextBtn = document.querySelector('.slide-control.next');
+            let currentSlide = 0;
+            let slideInterval;
+            
+            // Function to show a specific slide
+            function showSlide(n) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+                
+                currentSlide = (n + slides.length) % slides.length;
+                
+                slides[currentSlide].classList.add('active');
+                dots[currentSlide].classList.add('active');
+            }
+            
+            // Next slide function
+            function nextSlide() {
+                showSlide(currentSlide + 1);
+            }
+            
+            // Previous slide function
+            function prevSlide() {
+                showSlide(currentSlide - 1);
+            }
+            
+            // Add click events to dots
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    clearInterval(slideInterval);
+                    showSlide(index);
+                    startSlideInterval();
+                });
+            });
+            
+            // Add click events to navigation buttons
+            nextBtn.addEventListener('click', () => {
+                clearInterval(slideInterval);
+                nextSlide();
+                startSlideInterval();
+            });
+            
+            prevBtn.addEventListener('click', () => {
+                clearInterval(slideInterval);
+                prevSlide();
+                startSlideInterval();
+            });
+            
+            // Start the automatic slideshow
+            function startSlideInterval() {
+                slideInterval = setInterval(nextSlide, 4000);
+            }
+            
+            // Initialize the slider
+            startSlideInterval();
+        });
+    </script>
+</body>
+</html>
