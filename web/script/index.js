@@ -1,6 +1,6 @@
 const slides = [
   {
-    headline: "Spreeding Hope",
+    headline: "Spreading Hope",
     subheading: "We raise stories that the world too often ignores.",
     image: "../../images/UNI5528160.JPG.webp"
   },
